@@ -5,6 +5,7 @@ import tailwindcss from '@tailwindcss/vite' // 1. Adicionado o import do Tailwin
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: '/Vpass/',
   plugins: [
     react(),
     babel({ presets: [reactCompilerPreset()] }),
