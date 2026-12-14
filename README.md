@@ -4,6 +4,8 @@ O **Vpass** é uma aplicação web desenvolvida para verificar se uma senha já 
 
 A aplicação utiliza a API **Have I Been Pwned (Pwned Passwords)** para consultar ocorrências de senhas em bases de dados de vazamentos, aplicando o mecanismo de *k-Anonymity* para reduzir a exposição de informações durante a consulta.
 
+**Acesse a aplicação:** [Vpass — Password Security Checker](https://cauafb-037.github.io/Vpass/)
+
 ## Demonstração da interface
 
 <p align="center">
@@ -33,23 +35,23 @@ A aplicação utiliza a API **Have I Been Pwned (Pwned Passwords)** para consult
 
 ## Tecnologias utilizadas
 
-| Tecnologia            | Finalidade                          |
-| --------------------- | ----------------------------------- |
-| React                 | Construção da interface             |
-| TypeScript            | Tipagem e organização do código     |
-| Vite                  | Ambiente de desenvolvimento e build |
-| Tailwind CSS          | Estilização da interface            |
-| React Router DOM      | Navegação entre páginas             |
-| Lucide React          | Ícones da aplicação                 |
-| Crypto-JS             | Geração do hash SHA-1               |
-| Have I Been Pwned API | Consulta de senhas expostas         |
+| Tecnologia | Finalidade |
+|---|---|
+| React | Construção da interface |
+| TypeScript | Tipagem e organização do código |
+| Vite | Ambiente de desenvolvimento e build |
+| Tailwind CSS | Estilização da interface |
+| React Router DOM | Navegação entre páginas |
+| Lucide React | Ícones da aplicação |
+| Crypto-JS | Geração do hash SHA-1 |
+| Have I Been Pwned API | Consulta de senhas expostas |
 
 ## Requisitos
 
 Antes de executar o projeto, é necessário instalar:
 
 - **Node.js:** ambiente de execução JavaScript. Recomenda-se utilizar uma versão LTS compatível com o Vite.
-- **npm:** gerenciador de pacotes utilizado para instalar as dependências. Ele é instalado junto com o Node.js.
+- **npm:** gerenciador de pacotes utilizado para instalar as dependências. É instalado junto com o Node.js.
 - **Git (opcional):** necessário caso queira clonar o repositório pelo terminal. Também é possível baixar o projeto diretamente pelo GitHub.
 
 ### 1. Instalando o Node.js
@@ -77,7 +79,7 @@ Você pode obter o projeto de duas maneiras:
 
 **Opção A — Download pelo GitHub**
 
-1. Acesse o repositório do Vpass.
+1. Acesse o [repositório do Vpass](https://github.com/CauaFB-037/Vpass).
 2. Clique no botão `Code`.
 3. Selecione `Download ZIP`.
 4. Extraia o arquivo baixado em uma pasta de sua preferência.
@@ -87,10 +89,8 @@ Você pode obter o projeto de duas maneiras:
 Abra o terminal e execute:
 
 ```bash
-git clone URL_DO_REPOSITORIO
+git clone https://github.com/CauaFB-037/Vpass.git
 ```
-
-Substitua `URL_DO_REPOSITORIO` pelo endereço HTTPS do repositório.
 
 Em seguida, entre na pasta do projeto:
 
@@ -132,12 +132,12 @@ Para encerrar o servidor, pressione `Ctrl + C` no terminal.
 
 Além do servidor de desenvolvimento, o projeto disponibiliza os seguintes comandos:
 
-| Comando           | Descrição                                                 |
-| ----------------- | --------------------------------------------------------- |
-| `npm run dev`     | Inicia o ambiente de desenvolvimento.                     |
-| `npm run build`   | Gera a versão de produção do projeto.                     |
+| Comando | Descrição |
+|---|---|
+| `npm run dev` | Inicia o ambiente de desenvolvimento. |
+| `npm run build` | Gera a versão de produção do projeto. |
 | `npm run preview` | Permite visualizar localmente a versão gerada pelo build. |
-| `npm run lint`    | Executa a análise estática do código com ESLint.          |
+| `npm run lint` | Executa a análise estática do código com ESLint. |
 
 Para gerar a versão de produção:
 
@@ -146,6 +146,26 @@ npm run build
 ```
 
 Os arquivos otimizados serão gerados na pasta `dist`.
+
+## Publicação
+
+O Vpass está hospedado gratuitamente no **GitHub Pages**, utilizando o GitHub Actions para automatizar o processo de publicação.
+
+Sempre que alterações são enviadas para a branch `main`, o workflow configurado no repositório executa as seguintes etapas:
+
+1. Obtém os arquivos do repositório.
+2. Instala as dependências do projeto.
+3. Executa o build de produção.
+4. Prepara os arquivos para hospedagem.
+5. Publica a aplicação no GitHub Pages.
+
+A configuração de publicação está localizada em:
+
+```text
+.github/workflows/deploy.yml
+```
+
+**Link da aplicação:** [https://cauafb-037.github.io/Vpass/](https://cauafb-037.github.io/Vpass/)
 
 ## Como funciona a verificação de senhas
 
@@ -178,13 +198,14 @@ O Vpass foi desenvolvido considerando alguns princípios de privacidade:
 
 ```text
 Vpass/
+├── .github/
+│   └── workflows/
+│       └── deploy.yml
 ├── docs/
 │   └── screenshots/
-│       ├── home.png
+│       ├── check.png
 │       └── about.png
 ├── public/
-│   ├── favicon.svg
-│   ├── icons.svg
 │   └── logotipo.png
 ├── src/
 │   ├── components/
@@ -197,10 +218,12 @@ Vpass/
 ├── index.html
 ├── package.json
 ├── package-lock.json
+├── vite.config.ts
 ├── tsconfig.json
 ├── tsconfig.app.json
 ├── tsconfig.node.json
-├── vite.config.ts
+├── eslint.config.js
+├── .gitignore
 └── README.md
 ```
 
