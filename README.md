@@ -179,9 +179,9 @@ O Vpass foi desenvolvido considerando alguns princípios de privacidade:
 ```text
 Vpass/
 ├── docs/
-│   └── images/
-│       ├── vpass-home.png
-│       └── vpass-about.png
+│   └── screenshots/
+│       ├── home.png
+│       └── about.png
 ├── public/
 │   ├── favicon.svg
 │   ├── icons.svg
