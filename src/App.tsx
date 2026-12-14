@@ -14,7 +14,7 @@ export default function App() {
 
             <Link to="/" className="flex items-center gap-2 hover:opacity-90">
               <img
-                src="/logotipo.png"
+                src={`${import.meta.env.BASE_URL}logotipo.png`}
                 alt="Vpass"
                 className="w-9 h-9 object-contain"
               />
